@@ -1,0 +1,27 @@
+\addcontentsline{toc}{chapter}{Conclusions}
+\chapter*{Conclusions}
+
+This dissertation tackled two major problems preventing wider use of text detoxification systems: the lack of training data for many languages and the high computational costs of powerful models. As online communication grows globally, we urgently need better tools to reduce toxic content across different languages. My research developed new methods to solve both the data shortage and efficiency problems, making multilingual text detoxification more practical.
+
+The main contributions of this work fall into three areas. First, we showed that detoxification skills can successfully transfer between languages. Through extensive experiments, we proved that methods like adapter-based fine-tuning and backtranslation can effectively move detoxification abilities from English to other languages like Russian. This work also created better ways to measure performance in cross-lingual settings.
+
+Second, we developed a new model compression technique called Fisher-Weighted Tensor Train Matrix Decomposition (FWTTM). This method smartly reduces model size by focusing on keeping the most important parameters for the detoxification task. Tests showed it works better than standard compression methods, especially when making models much smaller while keeping good performance.
+
+Third, we demonstrated how large language models (LLMs) can create synthetic training data at scale. My methods for prompting LLMs and handling toxic content produced large datasets that trained models nearly as good as those using human-made data. This solves a major problem in the field by providing cheap, scalable data for many languages.
+
+Together, these advances help build better detoxification systems that can work across languages while using fewer resources. The findings improve our theoretical understanding of cross-lingual style transfer, model compression, and synthetic data generation. Practically, they provide concrete tools for developing more efficient and widely applicable content moderation systems.
+
+However, some limitations remain. The studies focused mainly on English and Russian, and on obvious toxicity rather than subtle harmful language. The compression methods, while effective, still involve trade-offs between size and performance. Synthetic data, though useful, may miss some nuances of human language. Evaluation metrics, though improved, still can't perfectly capture all aspects of good style transfer.
+
+Future work should expand to more languages, especially those with few resources. Researchers could develop better ways to combine different compression techniques and improve synthetic data quality. We also need better evaluation methods and more study of ethical issues in this field.
+
+In summary, this thesis makes important progress toward practical multilingual text detoxification. By developing new methods for cross-lingual transfer, model compression, and data generation, it provides foundations for safer online communication worldwide. While challenges remain, this work helps move us closer to effective, efficient systems that can benefit many languages and cultures.
+
+
+
+% \newpage
+% % \addcontentsline{toc}{chapter}{List of figures}
+% \listoffigures
+
+% % \addcontentsline{toc}{chapter}{List of tables}
+% \listoftables

@@ -1,0 +1,89 @@
+% Титульный лист (ГОСТ Р 7.0.11-2001, 5.1)
+\thispagestyle{empty}
+\begin{center}
+\thesisOrganization
+\end{center}
+
+% Logo placeholder - replace with your actual logo
+\vspace{0pt plus4fill}
+\IfFileExists{figures/logo.pdf}{
+  \begin{minipage}[b]{0.5\linewidth}
+    \begin{flushleft}
+      \includegraphics[height=0.75cm]{figures/logo}
+    \end{flushleft}
+  \end{minipage}%
+  \begin{minipage}[b]{0.5\linewidth}
+    \begin{flushright}
+      \textit{На правах рукописи}
+    \end{flushright}
+  \end{minipage}
+}{
+\begin{flushright}
+\textit{На правах рукописи}
+\end{flushright}
+}
+
+\vspace{0pt plus6fill}
+\begin{center}
+{\large \thesisAuthor}
+\end{center}
+
+\vspace{0pt plus1fill}
+\begin{center}
+\textbf{\large \thesisTitle}
+
+\vspace{0pt plus2fill}
+Специальность: \thesisSpecialtyNumber~\thesisSpecialtyTitle
+}
+
+\ifdefined\thesisSpecialtyTwoNumber
+{Специальность \thesisSpecialtyTwoNumber\
+
+\thesisSpecialtyTwoTitle
+}
+\fi
+
+\vspace{0pt plus2fill}
+\large{Диссертация}
+\vspace{0pt plus2fill}
+на соискание учёной степени
+
+\thesisDegree
+\end{center}
+
+\vspace{0pt plus4fill}
+\begin{flushright}
+\ifdefined\supervisorTwoFio
+Научные руководители:
+
+\supervisorRegalia
+
+\ifdefined\supervisorDead
+\framebox{\supervisorFio}
+\else
+\supervisorFio
+\fi
+
+\supervisorTwoRegalia
+
+\ifdefined\supervisorTwoDead
+\framebox{\supervisorTwoFio}
+\else
+\supervisorTwoFio
+\fi
+\else
+Научный руководитель:
+
+\supervisorRegalia
+
+\ifdefined\supervisorDead
+\framebox{\supervisorFio}
+\else
+\supervisorFio
+\fi
+\fi
+
+\end{flushright}
+
+\vspace{0pt plus4fill}
+{\centering\thesisCity\ --- \thesisYear\par}

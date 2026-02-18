@@ -1,0 +1,191 @@
+%%% Реализация библиографии пакетами biblatex и biblatex-gost с использованием движка biber %%%
+
+\usepackage{csquotes} % biblatex рекомендует его подключать. Пакет для оформления сложных блоков цитирования.
+%%% Загрузка пакета с основными настройками %%%
+\makeatletter
+\ifnumequal{\value{draft}}{0}{% Чистовик
+\usepackage[%
+backend=biber,% движок
+bibencoding=utf8,% кодировка bib файла
+sorting=none,% настройка сортировки списка литературы
+style=gost-numeric,% стиль цитирования и библиографии (по ГОСТ)
+language=autobib,% получение языка из babel/polyglossia, default: autobib
+autolang=other,% многоязычная библиография
+clearlang=true,% внутренний сброс поля language, если он совпадает с языком из babel/polyglossia
+defernumbers=true,% нумерация проставляется после двух компиляций
+sortcites=true,% сортировать номера затекстовых ссылок при цитировании
+doi=false,% Показывать или нет ссылки на DOI
+isbn=false,% Показывать или нет ISBN, ISSN, ISRN
+maxnames=3,% максимум авторов перед "и др."
+minnames=3,% минимум авторов перед "и др."
+maxbibnames=99% максимум авторов в библиографии
+]{biblatex}
+\ltx@iffilelater{biblatex-gost.def}{2017/05/03}%
+{\toggletrue{bbx:gostbibliography}%
+\renewcommand*{\revsdnamepunct}{\addcomma}}{}
+}{%Черновик
+\usepackage[%
+backend=biber,% движок
+bibencoding=utf8,% кодировка bib файла
+sorting=none,% настройка сортировки списка литературы
+language=autobib,% получение языка из babel/polyglossia, default: autobib
+autolang=other,% многоязычная библиография
+clearlang=true,% внутренний сброс поля language, если он совпадает с языком из babel/polyglossia
+maxnames=3,% максимум авторов перед "и др."
+minnames=3,% минимум авторов перед "и др."
+maxbibnames=99% максимум авторов в библиографии
+]{biblatex}
+}
+\makeatother
+
+\providebool{blxmc} % biblatex version needs and has MakeCapital workaround
+\boolfalse{blxmc} % setting our new boolean flag to default false
+\ifxetexorluatex
+\else
+% Исправление случая неподдержки знака номера в pdflatex
+    \DefineBibliographyStrings{russian}{number={\textnumero}}
+    \ifdefmacro{\ExplSyntaxOn}{}{\usepackage{expl3}}
+    \makeatletter
+    \ltx@ifpackagelater{biblatex}{2020/02/23}{
+    }{
+        \ltx@ifpackagelater{biblatex}{2019/12/01}{
+            \usepackage{expl3}[2020/02/25]
+            \@ifpackagelater{expl3}{2020/02/25}{\booltrue{blxmc}}{}
+        }{}
+    }
+    \makeatother
+    \ifblxmc
+        \typeout{Assuming this version of biblatex defines MakeCapital incorrectly}
+        \usepackage{xparse}
+        \makeatletter
+        \ExplSyntaxOn
+        \NewDocumentCommand \blx@maketext@lowercase {m}{\text_lowercase:n {#1}}
+        \NewDocumentCommand \blx@maketext@uppercase {m}{\text_uppercase:n {#1}}
+        \RenewDocumentCommand \MakeCapital {m}{\text_titlecase_first:n {#1}}
+        \ExplSyntaxOff
+        \protected\def\blx@biblcstring#1#2#3{\blx@begunit\blx@hyphenreset\blx@bibstringsimple\lowercase{\edef\blx@tempa{#3}}\ifcsundef{#2@\blx@tempa}{\blx@warn@nostring\blx@tempa\blx@endnounit}{#1{\blx@maketext@lowercase{\csuse{#2@\blx@tempa}}}\blx@endunit}}
+        \protected\def\blx@bibucstring#1#2#3{\blx@begunit\blx@hyphenreset\blx@bibstringsimple\lowercase{\edef\blx@tempa{#3}}\ifcsundef{#2@\blx@tempa}{\blx@warn@nostring\blx@tempa\blx@endnounit}{#1{\blx@maketext@uppercase{\csuse{#2@\blx@tempa}}}\blx@endunit}}
+        \makeatother
+    \fi
+\fi
+
+\ifsynopsis
+\ifnumgreater{\value{usefootcite}}{0}{
+    \ExecuteBibliographyOptions{autocite=footnote}
+    \newbibmacro*{cite:full}{\printtext[bibhypertarget]{\usedriver{\DeclareNameAlias{sortname}{default}}{\thefield{entrytype}}}\usebibmacro{shorthandintro}}
+    \DeclareCiteCommand{\smartcite}[\mkbibfootnote]{\usebibmacro{prenote}}{\usebibmacro{citeindex}\usebibmacro{cite:full}}{\multicitedelim}{\usebibmacro{postnote}}
+}{}
+\fi
+
+\addbibresource[label=bl-external]{biblio/external.bib}
+\addbibresource[label=bl-author]{biblio/author.bib}
+\addbibresource[label=bl-author_synopsis]{biblio/author_synopsis.bib}
+
+\DeclareSourcemap{
+    \maps[datatype=bibtex]{
+        \map{\step[fieldsource=language, fieldset=langid, origfieldval, final]\step[fieldset=language, null]}
+        \map{\step[fieldsource=numpages, fieldset=pagetotal, origfieldval, final]\step[fieldset=numpages, null]}
+        \map{\step[fieldsource=pagestotal, fieldset=pagetotal, origfieldval, final]\step[fieldset=pagestotal, null]}
+        \map[overwrite]{\step[fieldsource=shortjournal, final]\step[fieldset=journal, origfieldval]\step[fieldset=shortjournal, null]}
+        \map[overwrite]{\step[fieldsource=shortbooktitle, final]\step[fieldset=booktitle, origfieldval]\step[fieldset=shortbooktitle, null]}
+        \map{\step[fieldsource=medium, match=\regexp{Электронный\s+ресурс}, final]\step[fieldset=media, fieldvalue=eresource]\step[fieldset=medium, null]}
+        \map[overwrite]{\step[fieldsource=abstract]\step[fieldset=abstract,null]\step[fieldset=editor,null]\step[fieldset=publisher,null]\step[fieldset=address,null]\step[fieldset=location,null]\step[fieldset=month,null]\step[fieldset=organization,null]\step[fieldset=isbn,null]\step[fieldset=issn,null]}
+        \map[overwrite]{\step[fieldsource=urldate, match=\regexp{([0-9]{2})\.([0-9]{2})\.([0-9]{4})}, replace={$3-$2-$1$4}, final]}
+        \map[overwrite]{\step[fieldsource=keywords]\step[fieldset=keywords,null]}
+        \map[overwrite,foreach={authorvak,authorscopus,authorwos,authorconf,authorother,authorpatent,authorprogram}]{\step[fieldsource=$MAPLOOP,final=true]\step[fieldset=keywords,fieldvalue={,biblio$MAPLOOP},append=true]}
+        \map[overwrite]{\perdatasource{biblio/external.bib}\step[fieldset=keywords, fieldvalue={,biblioexternal},append=true]}
+        \map[overwrite]{\perdatasource{biblio/author.bib}\step[fieldset=keywords, fieldvalue={,biblioauthor},append=true]}
+        \map[overwrite]{\perdatasource{biblio/author_synopsis.bib}\step[fieldset=keywords, fieldvalue={,biblioauthor},append=true]}
+        \map[overwrite]{\perdatasource{biblio/registered.bib}\step[fieldset=keywords, fieldvalue={,biblioregistered},append=true]}
+        \map[overwrite]{\step[fieldset=keywords, fieldvalue={,bibliofull},append=true]}
+        \map[overwrite]{\step[typesource=online, typetarget=online, final]\step[fieldsource=howpublished, fieldset=organization, origfieldval]\step[fieldset=howpublished, null]}
+        \map{
+            \step[fieldsource=eprinttype, matchi=\regexp{arxiv}, final]
+            \step[typesource=article, typetarget=arxiv]
+            \step[typesource=misc, typetarget=arxiv]
+            \step[typesource=online, typetarget=arxiv]
+            \step[typesource=unpublished, typetarget=arxiv]
+        }
+        \map{
+            \pertype{article, inproceedings, arxiv}
+            \step[fieldset=doi, null]
+            \step[fieldset=journaltitle, null]
+            \step[fieldset=volume, null]
+            \step[fieldset=number, null]
+            \step[fieldset=series, null]
+            \step[fieldset=pages, null]
+            \step[fieldset=booktitle, null]
+            \step[fieldset=eid, null]
+        }
+        \map{
+            \pertype{article,book,inbook,bookinbook,suppbook,booklet,collection,incollection,suppcollection,manual,periodical,suppperiodical,proceedings,inproceedings,reference,inreference,report,thesis,unpublished,patent,venue}
+            \step[fieldset=url, null]
+            \step[fieldset=urldate, null]
+        }
+    }
+}
+
+\ifnumequal{\value{mediadisplay}}{1}{\DeclareSourcemap{\maps{\map{\step[fieldset=media, fieldvalue=text]}}}}{}
+\ifnumequal{\value{mediadisplay}}{2}{\DeclareSourcemap{\maps{\map[overwrite]{\step[fieldset=media, null]}}}}{}
+\ifnumequal{\value{mediadisplay}}{3}{\DeclareSourcemap{\maps{\map[overwrite]{\step[fieldsource=media,match={text},final]\step[fieldset=media, null]}}}}{}
+\ifnumequal{\value{mediadisplay}}{4}{\DeclareSourcemap{\maps{\map[overwrite]{\step[fieldsource=media,match={eresource},final]\step[fieldset=media, null]}}}}{}
+\ifsynopsis\else\DeclareSourcemap{\maps{\map[overwrite]{\perdatasource{biblio/author.bib}\step[fieldset=addendum, null]}}}\fi
+\ifpresentation\DeclareSourcemap{\maps{\map[overwrite,foreach={address,chapter,edition,editor,eid,howpublished,institution,key,month,note,number,organization,pages,publisher,school,series,type,media,url,doi,location,volume}]{\perdatasource{biblio/author.bib}\step[fieldset=\$MAPLOOP,null]}}}\fi
+
+\defbibfilter{vakscopuswos}{keyword=biblioauthorvak or keyword=biblioauthorscopus or keyword=biblioauthorwos}
+\defbibfilter{scopuswos}{keyword=biblioauthorscopus or keyword=biblioauthorwos}
+\defbibfilter{papersregistered}{keyword=biblioauthor or keyword=biblioregistered}
+
+\makeatletter
+\ifnumequal{\value{draft}}{0}{\renewcommand*{\addcolondelim}{\begingroup\def\abx@colon{\ifdim\lastkern>\z@\unkern\fi\abx@puncthook{ /}\space}\addcolon\endgroup}\renewcommand*{\addsemicolondelim}{\begingroup\def\abx@semicolon{\ifdim\lastkern>\z@\unkern\fi\abx@puncthook{;}\space}\addsemicolon\endgroup}}{}
+\makeatother
+
+\makeatletter
+\renewcommand*{\mkgostheading}[1]{#1}
+\DeclareFieldFormat{heading}{\mkgostheading{#1}}
+\renewbibmacro*{heading}{\begingroup\setcounter{minnames}{1}\setcounter{maxnames}{1}\ifnameundef{author}{\ifnameundef{editor}{\printfield{heading}}{\printnames[heading][1-1]{editor}}}{\printnames[heading][1-1]{author}}\endgroup}
+\renewbibmacro*{author}{}\renewbibmacro*{author/editor}{}\renewbibmacro*{author/translator+others}{}\renewbibmacro*{author/editor+others/translator+others}{}
+\makeatother
+\renewbibmacro*{byauthor}{\ifnameundef{author}{}{\ifkeyword{biblioauthor}{\begingroup\setcounter{minnames}{999}\setcounter{maxnames}{999}\printnames{author}\endgroup}{\begingroup\setcounter{minnames}{3}\setcounter{maxnames}{3}\printnames{author}\endgroup}}}
+\renewbibmacro*{byauthor+others}{\usebibmacro{byauthor}}
+
+\DefineBibliographyStrings{russian}{andothers = {и др\adddot}}
+\DefineBibliographyStrings{english}{andothers = {et al\adddot}}
+% \renewcommand*{\newblockpunct}{\addperiod\space\bibsentence}
+\renewcommand*{\newblockpunct}{\addperiod\addnbspace\bibrangedash{---}\space\bibsentence}
+\renewcommand*{\multicitedelim}{\addcomma\space}
+\DefineBibliographyStrings{english}{urlfrom = {URL}}
+\DefineBibliographyStrings{russian}{urlfrom = {URL}}
+\DeclareFieldFormat{url}{\bibstring{urlfrom}\addcolon\space\url{#1}}
+\DefineBibliographyStrings{english}{pages = {P\adddot}}
+% \DefineBibliographyExtras{russian}{\protected\def\bibrangedash{\cyrdash}\protected\def\bibdaterangesep{\cyrdash}\protected\def\bibpagesrangesep{\cyrdash}}
+% \DefineBibliographyExtras{english}{\protected\def\bibrangedash{\cyrdash}\protected\def\bibdaterangesep{\cyrdash}\protected\def\bibpagesrangesep{\cyrdash}}
+\DefineBibliographyExtras{russian}{\protected\def\bibrangedash{--}\protected\def\bibdaterangesep{--}\protected\def\bibpagesrangesep{--}}
+\DefineBibliographyExtras{english}{\protected\def\bibrangedash{--}\protected\def\bibdaterangesep{--}\protected\def\bibpagesrangesep{--}}
+\setcounter{abbrvpenalty}{10000}\setcounter{highnamepenalty}{10000}\setcounter{lownamepenalty}{10000}
+
+\makeatletter
+\newtotcounter{citenum}\defbibenvironment{counter}{\setcounter{citenum}{0}\renewcommand{\blx@driver}[1]{}}{}{\stepcounter{citenum}}
+\newtotcounter{citeauthorvak}\defbibenvironment{countauthorvak}{\setcounter{citeauthorvak}{0}\renewcommand{\blx@driver}[1]{}}{}{\stepcounter{citeauthorvak}}
+\newtotcounter{citeauthorscopus}\defbibenvironment{countauthorscopus}{\setcounter{citeauthorscopus}{0}\renewcommand{\blx@driver}[1]{}}{}{\stepcounter{citeauthorscopus}}
+\newtotcounter{citeauthorwos}\defbibenvironment{countauthorwos}{\setcounter{citeauthorwos}{0}\renewcommand{\blx@driver}[1]{}}{}{\stepcounter{citeauthorwos}}
+\newtotcounter{citeauthorother}\defbibenvironment{countauthorother}{\setcounter{citeauthorother}{0}\renewcommand{\blx@driver}[1]{}}{}{\stepcounter{citeauthorother}}
+\newtotcounter{citeauthorconf}\defbibenvironment{countauthorconf}{\setcounter{citeauthorconf}{0}\renewcommand{\blx@driver}[1]{}}{}{\stepcounter{citeauthorconf}}
+\newtotcounter{citeauthor}\defbibenvironment{countauthor}{\setcounter{citeauthor}{0}\renewcommand{\blx@driver}[1]{}}{}{\stepcounter{citeauthor}}
+\newtotcounter{citeauthorvakscopuswos}\defbibenvironment{countauthorvakscopuswos}{\setcounter{citeauthorvakscopuswos}{0}\renewcommand{\blx@driver}[1]{}}{}{\stepcounter{citeauthorvakscopuswos}}
+\newtotcounter{citeauthorscopuswos}\defbibenvironment{countauthorscopuswos}{\setcounter{citeauthorscopuswos}{0}\renewcommand{\blx@driver}[1]{}}{}{\stepcounter{citeauthorscopuswos}}
+\newtotcounter{citeregistered}\defbibenvironment{countregistered}{\setcounter{citeregistered}{0}\renewcommand{\blx@driver}[1]{}}{}{\stepcounter{citeregistered}}
+\newtotcounter{citeauthorpatent}\defbibenvironment{countauthorpatent}{\setcounter{citeauthorpatent}{0}\renewcommand{\blx@driver}[1]{}}{}{\stepcounter{citeauthorpatent}}
+\newtotcounter{citeauthorprogram}\defbibenvironment{countauthorprogram}{\setcounter{citeauthorprogram}{0}\renewcommand{\blx@driver}[1]{}}{}{\stepcounter{citeauthorprogram}}
+\newtotcounter{citeexternal}\defbibenvironment{countexternal}{\setcounter{citeexternal}{0}\renewcommand{\blx@driver}[1]{}}{}{\stepcounter{citeexternal}}
+\makeatother
+
+\defbibheading{nobibheading}{}
+\defbibheading{pubgroup}{\section*{#1}}
+\defbibheading{pubsubgroup}{\noindent\textbf{#1}}
+
+\newcommand*{\insertbibliofull}{\ifnumequal{\value{englishthesis}}{0}{\printbibliography[keyword=bibliofull,section=0, title=\bibtitlefull]}{\printbibliography[keyword=bibliofull,section=0]}\ifnumequal{\value{draft}}{0}{\printbibliography[heading=nobibheading,env=counter,keyword=bibliofull,section=0]}{}}
+\newcommand*{\insertbiblioauthor}{\ifnumequal{\value{englishthesis}}{0}{\printbibliography[heading=pubgroup, section=0, filter=papersregistered, title=\bibtitleauthor]}{\printbibliography[heading=pubgroup, section=0, filter=papersregistered, title=\bibtitleauthorEn]}}
+\newcommand*{\insertbiblioauthorimportant}{\printbibliography[heading=pubgroup, section=2, filter=papersregistered, title=\bibtitleauthorimportant]}
+\newcommand*{\insertbiblioauthorgrouped}{\section*{\bibtitleauthor}\ifsynopsis\printbibliography[heading=pubsubgroup, section=0, keyword=biblioauthorvak, title=\bibtitleauthorvak,resetnumbers=true]\else\printbibliography[heading=pubsubgroup, section=0, keyword=biblioauthorvak, title=\bibtitleauthorvak,resetnumbers=false]\fi\printbibliography[heading=pubsubgroup, section=0, keyword=biblioauthorwos, title=\bibtitleauthorwos,resetnumbers=false]\printbibliography[heading=pubsubgroup, section=0, keyword=biblioauthorscopus, title=\bibtitleauthorscopus,resetnumbers=false]\printbibliography[heading=pubsubgroup, section=0, keyword=biblioauthorpatent, title=\bibtitleauthorpatent,resetnumbers=false]\printbibliography[heading=pubsubgroup, section=0, keyword=biblioauthorprogram,title=\bibtitleauthorprogram,resetnumbers=false]\printbibliography[heading=pubsubgroup, section=0, keyword=biblioauthorconf, title=\bibtitleauthorconf,resetnumbers=false]\printbibliography[heading=pubsubgroup, section=0, keyword=biblioauthorother, title=\bibtitleauthorother,resetnumbers=false]}
+\newcommand*{\insertbiblioexternal}{\ifnumequal{\value{englishthesis}}{0}{\printbibliography[heading=pubgroup, section=0, keyword=biblioexternal, title=\bibtitlefull]}{\printbibliography[heading=pubgroup, section=0, keyword=biblioexternal, title=\bibtitlefullEn]}}

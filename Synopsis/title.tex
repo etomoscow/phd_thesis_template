@@ -1,0 +1,103 @@
+\thispagestyle{empty}
+\begin{center}
+    \textbf{\thesisOrganization}
+\end{center}
+
+\vspace{0pt plus4fill}
+\begin{tabularx}{\textwidth}{@{}lXr@{}}
+    & & \textit{\textbf{На правах рукописи}}\\
+    \ifnumequal{\value{showperssign}}{0}{%
+        \rule[0pt]{0pt}{1.5cm}
+    }{
+        \includegraphics[height=1.5cm]{personal-signature.png}
+    }\\
+\end{tabularx}
+
+\vspace{0pt plus9fill}
+\begin{center}
+\textbf{\large \thesisAuthor}
+
+\vspace{10pt plus1fill}
+\textbf{\large \thesisTitle}
+
+\vspace{0pt plus1fill}
+{\large \textbf{Специальность: \thesisSpecialtyNumber~\thesisSpecialtyTitle}}
+
+\ifdefined\thesisSpecialtyTwoNumber
+{\large Специальность \thesisSpecialtyTwoNumber\ ---\par <<\thesisSpecialtyTwoTitle>>}
+\fi
+
+\vspace{0pt plus3fill}
+\textbf{\large{АВТОРЕФЕРАТ}}
+
+\vspace{0pt plus2fill}
+
+\large{\textbf{диссертации на соискание учёной степени}\par \textbf{\thesisDegree}}
+\end{center}
+
+\vspace{0pt plus13fill}
+{\centering\textbf{\thesisCity~--- \thesisYear}\par}
+
+\newpage
+% оборотная сторона обложки
+\thispagestyle{empty}
+Работа выполнена в {\thesisInOrganization}
+
+\vspace{0.008\paperheight plus3fill}
+\noindent%
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+    \ifdefined\supervisorTwoFio
+    Научные руководители:   & \supervisorRegalia\par
+                              \ifdefined\supervisorDead
+                              \framebox{\textbf{\supervisorFio}}
+                              \else
+                              \textbf{\supervisorFio}
+                              \fi
+                              \par
+                              \vspace{0.013\paperheight}
+                              \supervisorRegalia\par
+                              \ifdefined\supervisorTwoDead
+                              \framebox{\textbf{\supervisorTwoFio}}
+                              \else
+                              \textbf{\supervisorTwoFio}
+                              \fi
+                              \vspace{0.013\paperheight}\\
+    \else
+    \textbf{Научный руководитель:}   & \ifdefined\supervisorDead
+                              \framebox{\textbf{\supervisorFio}}
+                              \else
+                              \textbf{\supervisorFio} --- \supervisorRegalia
+                              \fi
+                              \vspace{0.013\paperheight}\\
+    \fi
+\end{tabularx}
+
+\vspace{0.008\paperheight plus3fill}
+
+Защита состоится \underline{\textbf{\defenseDate}} на заседании диссертационного совета \textbf{\defenseCouncilNumber}, созданного на базе \thesisOrganization
+
+\textbf{по адресу:} \defenseCouncilAddress.
+
+\vspace{0.008\paperheight plus1fill}
+С диссертацией можно ознакомиться в библиотеке \synopsisLibrary.
+
+\vspace{0.008\paperheight plus3fill}
+{Автореферат разослан \synopsisDate.}
+
+\vspace{0.008\paperheight plus9fill}
+\noindent%
+\begin{tabularx}{\textwidth}{@{}
+  p{6cm}
+  X
+  >{\raggedleft\arraybackslash}p{5cm}
+@{}}
+    \small{\textbf{Ученый секретарь}}\par
+    \textbf{\small{диссертационного совета}}\par
+    \small{\defenseSecretaryRegalia}
+    &
+    \ifnumequal{\value{showsecrsign}}{0}{}{%
+        \includegraphics[width=2cm]{secretary-signature.png}%
+    }%
+    &
+    \small{\defenseSecretaryFio}
+\end{tabularx}

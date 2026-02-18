@@ -1,0 +1,59 @@
+%&preformat-synopsis
+\RequirePackage[l2tabu,orthodox]{nag}
+
+% Откомментируйте, чтобы отключить генерацию закладок в pdf
+% \PassOptionsToPackage{bookmarks=false}{hyperref}
+\documentclass[a5paper,oneside,12pt,openany,article]{memoir}
+
+\input{common/setup}          % общие настройки шаблона
+\input{common/packages}       % Пакеты общие для диссертации и автореферата
+\synopsistrue                 % Этот документ --- автореферат
+\input{Synopsis/synpackages}  % Пакеты для автореферата
+\input{Synopsis/userpackages} % Пакеты для специфических пользовательских задач
+
+\input{common/newnames}       % Новые переменные, которые могут использоваться во всём проекте
+\input{Synopsis/setup}        % Упрощённые настройки шаблона
+
+\input{common/data}           % Основные сведения (EDIT THIS FILE!)
+\input{common/fonts}          % Определение шрифтов (частичное)
+\ifnumequal{\value{englishthesis}}{1}{
+    \input{common/styles_en}           % Стили общие для диссертации и автореферата
+}{
+    \input{common/styles}           % Стили общие для диссертации и автореферата
+}
+\input{Synopsis/synstyles}    % Стили для автореферата
+\input{Synopsis/userstyles}   % Стили для специфических пользовательских задач
+
+%%% Библиография. Выбор движка для реализации %%%
+\ifnumequal{\value{bibliosel}}{0}{%
+    \input{biblio/predefined} % Встроенная реализация с загрузкой файла через движок bibtex8
+}{
+    \input{biblio/biblatex}   % Реализация пакетом biblatex через движок biber
+}
+
+% Вывести информацию о выбранных опциях в лог сборки
+\typeout{Selected options:}
+\typeout{Draft mode: \arabic{draft}}
+\typeout{Font: \arabic{fontfamily}}
+\typeout{AltFont: \arabic{usealtfont}}
+\typeout{Bibliography backend: \arabic{bibliosel}}
+\typeout{Precompile images: \arabic{imgprecompile}}
+% Вывести информацию о версиях используемых библиотек в лог сборки
+\listfiles
+
+\begin{document}
+
+\input{Synopsis/title}        % Титульный лист
+\mainmatter*                  % Нумерация страниц не изменится, но начнётся с новой страницы
+\ifnumequal{\value{englishthesis}}{1}{
+    \input{Synopsis/title_en}
+}{}
+\mainmatter*                  % Нумерация страниц не изменится, но начнётся с новой страницы
+
+\input{common/characteristic} % Общая характеристика работы
+\input{Synopsis/synopsis_content} % Содержание автореферата
+\input{Synopsis/synopsis_refs} % Список публикаций автора
+
+\newpage
+
+\end{document}

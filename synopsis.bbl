@@ -1,0 +1,97 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{example2023}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=5d0ddda3a367ceb26fbaeca02e391c22}{%
+           family={Smith},
+           familyi={S\bibinitperiod},
+           given={John},
+           giveni={J\bibinitperiod}}}%
+        {{hash=d6cfb2b8c4b3f9440ec4642438129367}{%
+           family={Doe},
+           familyi={D\bibinitperiod},
+           given={Jane},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{45c88cccd97ad3c93e9dfc2a1eefc27c}
+      \strng{fullhash}{45c88cccd97ad3c93e9dfc2a1eefc27c}
+      \strng{fullhashraw}{45c88cccd97ad3c93e9dfc2a1eefc27c}
+      \strng{bibnamehash}{45c88cccd97ad3c93e9dfc2a1eefc27c}
+      \strng{authorbibnamehash}{45c88cccd97ad3c93e9dfc2a1eefc27c}
+      \strng{authornamehash}{45c88cccd97ad3c93e9dfc2a1eefc27c}
+      \strng{authorfullhash}{45c88cccd97ad3c93e9dfc2a1eefc27c}
+      \strng{authorfullhashraw}{45c88cccd97ad3c93e9dfc2a1eefc27c}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{internalsortvolume}{10}
+      \field{journaltitle}{Journal Name}
+      \field{title}{An Example Article Title}
+      \field{year}{2023}
+      \field{number}{2}
+      \range{number}{1}
+      \field{pages}{123\bibrangedash 145}
+      \range{pages}{23}
+      \field{volume}{10}
+      \range{volume}{1}
+      \verb{doi}
+      \verb 10.xxxx/example.2023
+      \endverb
+      \keyw{,biblioexternal,bibliofull}
+    \endentry
+    \entry{example2024}{inproceedings}{}{}
+      \name{author}{2}{}{%
+        {{hash=32a6de0c0959dd3985d2b9a5afe8aabe}{%
+           family={Johnson},
+           familyi={J\bibinitperiod},
+           given={Bob},
+           giveni={B\bibinitperiod}}}%
+        {{hash=2aa0d0edfeb98a59b9fe3b7011a6643e}{%
+           family={Williams},
+           familyi={W\bibinitperiod},
+           given={Alice},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{054a8402ce6041d505036f2ffe04c5ba}
+      \strng{fullhash}{054a8402ce6041d505036f2ffe04c5ba}
+      \strng{fullhashraw}{054a8402ce6041d505036f2ffe04c5ba}
+      \strng{bibnamehash}{054a8402ce6041d505036f2ffe04c5ba}
+      \strng{authorbibnamehash}{054a8402ce6041d505036f2ffe04c5ba}
+      \strng{authornamehash}{054a8402ce6041d505036f2ffe04c5ba}
+      \strng{authorfullhash}{054a8402ce6041d505036f2ffe04c5ba}
+      \strng{authorfullhashraw}{054a8402ce6041d505036f2ffe04c5ba}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the International Conference on Example}
+      \field{title}{An Example Conference Paper}
+      \field{year}{2024}
+      \field{pages}{456\bibrangedash 467}
+      \range{pages}{12}
+      \keyw{,biblioexternal,bibliofull}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

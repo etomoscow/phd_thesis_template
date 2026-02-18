@@ -1,0 +1,109 @@
+% \printnomenclature[3.5cm] % Значение ширины столбца с обозначениями стоит подбирать вручную
+
+
+\addcontentsline{toc}{chapter}{List of symbols and abbreviations}
+\chapter*{List of symbols and abbreviations}
+
+\begin{table*}[htbp]
+% \begin{adjustbox}{width=0.9\textwidth, max height=0.9\textheight, keepaspectratio}
+% \begin{tabularx}{\linewidth}{@{}lX@{}}
+\fontsize{12}{14}\selectfont
+\begin{tabular}{l|l}
+\toprule
+\textbf{Symbol} & \textbf{Description} \\
+\midrule
+$\boldsymbol{x}$ & Input sequence / Source-style text \\
+$\boldsymbol{y}$ or $\boldsymbol{x}'$ & Output sequence / Target-style text \\
+$y^*$ & Ground-truth target sequence in parallel data \\
+$a, s$ & Style attribute value \\
+$a', s'$ & Target style attribute value \\
+$\mathcal{D}$ & Dataset / Corpus \\
+$\mathcal{D}_{\text{parallel}}$ & Parallel dataset \\
+$p(\cdot | \cdot)$ & Conditional probability \\
+$\mathcal{L}$ & Loss function (general) \\
+$\mathcal{L}_{Seq2Seq}$ & Sequence-to-sequence cross-entropy loss \\
+$\mathcal{L}_{rec}$ & Reconstruction loss \\
+$\mathcal{L}_{style}$ & Style classification loss \\
+$\mathcal{L}_{adv}$ & Adversarial loss \\
+$\mathcal{L}_{cyc}$ & Cycle consistency loss \\
+$\theta$ & Model parameters \\
+$\mathbf{W}$ & Weight matrix \\
+$\hat{\mathbf{W}}$ or $\mathbf{W}_k$ & Low-rank approximation of $\mathbf{W}$ \\
+$k$ or $r$ & Rank of matrix/tensor approximation \\
+$m, n$ & Dimensions of a matrix \\
+$\mathbf{U}, \mathbf{\Sigma}, \mathbf{V}$ & Matrices from Singular Value Decomposition (SVD) \\
+$\sigma_i$ & Singular value \\
+$\mathbf{I_W}$ & Fisher Information matrix (empirical) \\
+$\hat{\mathbf{I}}_{\mathbf{W}}$ & Diagonal approximation of Fisher Information \\
+$\mathbb{E}[\cdot]$ & Expectation operator \\
+$||\cdot||_2$ / $||\cdot||_F$ & Spectral / Frobenius norm \\
+$\mathbf{G}^d$ / $\mathbf{G}_k$ & Core tensor in Tensor Train decomposition \\
+$D$ & Order (number of cores) in Tensor Train decomposition \\
+$I_d, J_d$ & Physical dimensions of core tensors in TTM \\
+$R_d$ & TT-rank (bond dimension) in Tensor Train decomposition \\
+$z_c, z_s$ & Latent representations for content and style (in related work) \\
+\bottomrule
+\end{tabular}
+% \end{adjustbox}
+\end{table*}
+
+
+\begin{table*}[htbp]
+% \footnotesize % Apply to the entire table
+% \begin{adjustbox}{width=0.9\textwidth, max height=0.9\textheight, keepaspectratio}
+% \begin{tabularx}{\textwidth}{@{}lX@{}}
+\fontsize{12}{14}\selectfont
+\begin{tabular}{l|l}
+\toprule
+\textbf{Abbreviation} & \textbf{Full Form / Description} \\
+\midrule
+AP & Activation Patching \\
+BART & Bidirectional Auto-Regressive Transformer \\
+BERT & Bidirectional Encoder Representations from Transformers \\
+BLEU & Bilingual Evaluation Understudy \\
+CoLA & Corpus of Linguistic Acceptability \\
+CoT & Chain-of-Thought \\
+% DT & Double-Train (Fine-tune $\rightarrow$ Compress $\rightarrow$ Fine-tune) \\
+% EMNLP & Conference on Empirical Methods in Natural Language Processing \\
+FFN & Feed-Forward Network \\
+FL & Fluency (Evaluation Metric) \\
+FWSVD & Fisher-Weighted Singular Value Decomposition \\
+GFWSVD & Generalized Fisher-Weighted Singular Value Decomposition \\
+FWTTM & Fisher-Weighted Tensor Train Matrix Decomposition \\
+GLUE & General Language Understanding Evaluation \\
+GPT & Generative Pre-trained Transformer \\
+% IAA & Inter-Annotator Agreement \\
+% IJCNLP & International Joint Conference on Natural Language Processing \\
+J & Joint Score (Evaluation Metric) \\
+KD & Knowledge Distillation \\
+LaBSE & Language-Agnostic BERT Sentence Embedding \\
+LLM & Large Language Model \\
+% LNCS & Lecture Notes in Computer Science \\
+mBART & Multilingual BART \\
+MLM & Masked Language Model \\
+MT & Machine Translation \\
+mT5 & Multilingual T5 \\
+M2M100 & Many-to-Many 100 Languages (Translation Model) \\
+% NAACL & North American Chapter of the Association for Computational Linguistics \\
+NLP & Natural Language Processing \\
+NLU & Natural Language Understanding \\
+NMT & Neural Machine Translation \\
+% PACLIC & Pacific Asia Conference on Language, Information and Computation \\
+PEFT & Parameter-Efficient Fine-Tuning \\
+RuCoLA & Russian Corpus of Linguistic Acceptability \\
+SBS & Side-by-Side (Evaluation Method) \\
+Seq2Seq & Sequence-to-Sequence \\
+SIM & Similarity / Content Preservation (Evaluation Metric) \\
+% SRW & Student Research Workshop \\
+STA & Style Transfer Accuracy (Evaluation Metric) \\
+% ST & Single-Train (Fine-tune $\rightarrow$ Compress) \\
+SVD & Singular Value Decomposition \\
+T5 & Text-to-Text Transfer Transformer \\
+TST & Text Style Transfer \\
+TTM & Tensor Train Matrix Decomposition \\
+VAE & Variational Auto-Encoder \\
+\bottomrule
+\end{tabular}
+% \end{adjustbox}
+\end{table*}
+

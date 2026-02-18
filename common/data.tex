@@ -1,0 +1,233 @@
+%%% Основные сведения %%%
+%
+% EDIT THIS FILE WITH YOUR PERSONAL INFORMATION
+%
+
+%% Author Information %%
+
+% Last name (Russian)
+\newcommand{\thesisAuthorLastName}{ФАМИЛИЯ}
+
+% First and middle names (Russian)
+\newcommand{\thesisAuthorOtherNames}{Имя Отчество}
+
+% Initials (Russian)
+\newcommand{\thesisAuthorInitials}{И.\,О.}
+
+% Last name (English)
+\newcommand{\thesisAuthorLastNameEn}{Lastname}
+
+% First and middle names (English)
+\newcommand{\thesisAuthorOtherNamesEn}{First Middlename}
+
+% Initials (English)
+\newcommand{\thesisAuthorInitialsEn}{F.\,M.}
+
+% Full author name (Russian)
+\newcommand{\thesisAuthor}{%
+    \texorpdfstring{%
+        \thesisAuthorLastName~\thesisAuthorOtherNames%
+    }{%
+        \thesisAuthorLastName, \thesisAuthorOtherNames%
+    }
+}
+
+% Full author name (English)
+\newcommand{\thesisAuthorEn}{%
+    \texorpdfstring{%
+        \thesisAuthorLastNameEn~\thesisAuthorOtherNamesEn%
+    }{%
+        \thesisAuthorLastNameEn, \thesisAuthorOtherNamesEn%
+    }
+}
+
+% Short form: Initials + Last name (Russian)
+\newcommand{\thesisAuthorShort}{\thesisAuthorInitials~\thesisAuthorLastName}
+
+% Short form: Initials + Last name (English)
+\newcommand{\thesisAuthorShortEn}{\thesisAuthorInitialsEn~\thesisAuthorLastNameEn}
+
+%% Thesis Title %%
+
+% Title (Russian)
+\newcommand{\thesisTitle}{Название диссертации}
+
+% Title (English)
+\newcommand{\thesisTitleEn}{Thesis Title}
+
+%% Specialty Information %%
+
+% Specialty number (e.g., 05.13.11)
+\newcommand{\thesisSpecialtyNumber}{XX.XX.XX}
+
+% Specialty title (Russian)
+\newcommand{\thesisSpecialtyTitle}{Название специальности}
+
+% Specialty title (English)
+\newcommand{\thesisSpecialtyTitleEn}{Specialty Title}
+
+% Second specialty (optional - comment out if not needed)
+%\newcommand{\thesisSpecialtyTwoNumber}{XX.XX.XX}
+%\newcommand{\thesisSpecialtyTwoTitle}{Название второй специальности}
+
+%% Degree Information %%
+
+% Full degree name (Russian)
+\newcommand{\thesisDegree}{кандидата физико-математических наук}
+
+% Full degree name (English)
+\newcommand{\thesisDegreeEn}{Doctor of Philosophy in Physics and Mathematics}
+
+% Short degree name (Russian)
+\newcommand{\thesisDegreeShort}{канд.~физ.-мат.~наук}
+
+% Short degree name (English)
+\newcommand{\thesisDegreeShortEn}{Cand. Sc. (Phys.-Math.)}
+
+%% Organization Information %%
+
+% Full organization name (Russian)
+\newcommand{\thesisOrganization}{Название организации}
+
+% Full organization name (English)
+\newcommand{\thesisOrganizationEn}{Organization Name}
+
+% Short organization name (Russian)
+\newcommand{\thesisOrganizationShort}{Сокращение}
+
+% Short organization name (English)
+\newcommand{\thesisOrganizationShortEn}{Abbreviation}
+
+% Organization in prepositional case (for "Работа выполнена в...")
+\newcommand{\thesisInOrganization}{Название организации (в предложном падеже)}
+
+%% Location and Date %%
+
+% City
+\newcommand{\thesisCity}{Город}
+
+% City (English)
+\newcommand{\thesisCityEn}{City}
+
+% Year
+\newcommand{\thesisYear}{2025}
+
+%% Supervisor Information %%
+
+% Full name
+\newcommand{\supervisorFio}{Фамилия Имя Отчество}
+
+% Academic degree/title
+\newcommand{\supervisorRegalia}{доктор физико-математических наук, профессор}
+
+% Short name
+\newcommand{\supervisorFioShort}{И.\,О.~Фамилия}
+
+% Short title
+\newcommand{\supervisorRegaliaShort}{д.~ф.-м.~н., проф.}
+
+% English versions
+\newcommand{\supervisorFioEn}{Lastname First Middlename}
+\newcommand{\supervisorRegaliaEn}{Doctor of Physical and Mathematical Sciences, Professor}
+\newcommand{\supervisorFioShortEn}{F.\,M.~Lastname}
+\newcommand{\supervisorRegaliaShortEn}{D.Sc. (Phys.-Math.), Prof.}
+
+% Second supervisor (optional - comment out if not needed)
+%\newcommand{\supervisorTwoFio}{Фамилия Имя Отчество}
+%\newcommand{\supervisorTwoRegalia}{ученая степень, звание}
+%\newcommand{\supervisorTwoFioShort}{И.\,О.~Фамилия}
+%\newcommand{\supervisorTwoRegaliaShort}{уч.~ст.,~уч.~зв.}
+
+%% Opponent Information %%
+
+% Opponent 1
+\newcommand{\opponentOneFio}{Фамилия Имя Отчество}
+\newcommand{\opponentOneRegalia}{доктор физико-математических наук, профессор}
+\newcommand{\opponentOneJobPlace}{Место работы}
+\newcommand{\opponentOneJobPost}{Должность}
+
+% Opponent 2
+\newcommand{\opponentTwoFio}{Фамилия Имя Отчество}
+\newcommand{\opponentTwoRegalia}{кандидат физико-математических наук}
+\newcommand{\opponentTwoJobPlace}{Место работы с очень длинным длинным названием}
+\newcommand{\opponentTwoJobPost}{Должность}
+
+% Opponent 3 (optional - comment out if not needed)
+%\newcommand{\opponentThreeFio}{Фамилия Имя Отчество}
+%\newcommand{\opponentThreeRegalia}{кандидат физико-математических наук}
+%\newcommand{\opponentThreeJobPlace}{Место работы}
+%\newcommand{\opponentThreeJobPost}{Должность}
+
+% English versions
+\newcommand{\opponentOneFioEn}{Name Name Name}
+\newcommand{\opponentOneRegaliaEn}{Doctor of Physical and Mathematical Sciences, Professor}
+\newcommand{\opponentOneJobPlaceEn}{Job Place}
+\newcommand{\opponentOneJobPostEn}{Position}
+
+\newcommand{\opponentTwoFioEn}{Name Name Name}
+\newcommand{\opponentTwoRegaliaEn}{Candidate of Physical and Mathematical Sciences}
+\newcommand{\opponentTwoJobPlaceEn}{Main job place with a long long long title}
+\newcommand{\opponentTwoJobPostEn}{Position}
+
+%% Leading Organization (optional) %%
+
+\newcommand{\leadingOrganizationTitle}{Полное название ведущей организации}
+\newcommand{\leadingOrganizationTitleEn}{Full name of leading organization}
+
+%% Defense Information %%
+
+% Defense date (Russian)
+\newcommand{\defenseDate}{22 апреля 2026~г.~в 11 часов 00 минут}
+
+% Defense date (English)
+\newcommand{\defenseDateEn}{22 April 2026 at 11:00}
+
+% Council number
+\newcommand{\defenseCouncilNumber}{Д XXX.XXX.XXX}
+
+% Council number (English)
+\newcommand{\defenseCouncilNumberEn}{D~XXX.XXX.XXX}
+
+% Council institution
+\newcommand{\defenseCouncilTitle}{Название учреждения}
+
+% Council institution (English)
+\newcommand{\defenseCouncilTitleEn}{Council Title}
+
+% Council address
+\newcommand{\defenseCouncilAddress}{123456, Город, улица, дом, корпус}
+
+% Council address (English)
+\newcommand{\defenseCouncilAddressEn}{123456, City, Street, Building, Country}
+
+% Phone for inquiries
+\newcommand{\defenseCouncilPhone}{+7~(XXX)~XXX-XX-XX}
+
+%% Secretary Information %%
+
+% Secretary full name
+\newcommand{\defenseSecretaryFio}{Фамилия Имя Отчество}
+
+% Secretary title
+\newcommand{\defenseSecretaryRegalia}{к.~ф.-м.~н.}
+
+% English versions
+\newcommand{\defenseSecretaryFioEn}{Lastname First Middlename}
+\newcommand{\defenseSecretaryRegaliaEn}{cand.~sc.~(physics and mathematics)}
+
+%% Synopsis Information %%
+
+% Library name
+\newcommand{\synopsisLibrary}{библиотеке [название организации] и на сайте [URL]}
+
+% Library name (English)
+\newcommand{\synopsisLibraryEn}{library of [Organization] or on the website [URL]}
+
+% Sending date (template - fill manually or use automatic)
+\newcommand{\synopsisDate}{<<\rule[-0.1cm]{0.75cm}{0.15mm}>>\rule[-0.1cm]{3cm}{0.15mm} \the\year~г}
+
+% Sending date (English)
+\newcommand{\synopsisDateEn}{<<\rule[-0.1cm]{0.75cm}{0.15mm}>>\rule[-0.1cm]{3cm}{0.15mm}, \the\year}
+
+%% Keywords for PDF metadata %%%
+\providecommand{\keywords}{keyword1, keyword2, keyword3}
